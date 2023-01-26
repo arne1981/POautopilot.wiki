@@ -11,20 +11,15 @@ This class is responsible for controlling the state of a motor. It takes a `std:
 - `stateStopping(std::int8_t speed)`: This method is called when the current state of the motor is `STOPPING`. It checks if the current time minus the previous time is greater than or equal to 1000 milliseconds and changes the state to `STOPPED` if the condition is true. 
 - `stateStopped(std::int8_t speed)`: This method is called when the current state of the motor is `STOPPED`. It checks if the passed speed is greater than 155 and changes the state to `FORWARD` and calls the `forward(speed)` method of the `motorDriver` object if the condition is true. It also checks if the passed speed is less than -155 and changes the state to `BACKWARD` and calls the `backward(speed)` method of the `motorDriver` object if the condition is true.
 
-#### Private Member
+##### Private Member
+- `std::shared_ptr<MotorDriver> motorDriver`: A shared pointer to an instance of the `MotorDriver` class, which is used to control the motor.
+- `MotorState currentState`: The current state of the motor.
+- `MotorState previousState`: The previous state of the motor.
+- `std::uint32_t previousTime`: The previous time when the state was changed.
 
-std::shared_ptr<MotorDriver> motorDriver; - A shared pointer to an instance of the MotorDriver class. This is used to control the motor's direction and speed.
+##### Private Methods
+- `void stateForward(std::int8_t speed)`: Method that handles the state when the motor is moving forward.
+- `void stateBackward(std::int8_t speed)`: Method that handles the state when the motor is moving backward.
+- `void stateStopping(std::int8_t speed)`: Method that handles the state when the motor is stopping.
+- `void stateStopped(std::int8_t speed)`: Method that handles the state when the motor is stopped.
 
-MotorState currentState; - The current state of the motor. This can be one of the following: FORWARD, BACKWARD, STOPPING, STOPPED.
-
-MotorState previousState; - The previous state of the motor. This is used to determine the direction of the motor when transitioning from the STOPPING state to the STOPPED state.
-
-std::uint32_t previousTime; - The time at which the motor last transitioned to the STOPPING state. This is used to determine when the motor has been stopped for long enough to transition to the STOPPED state.
-
-void stateForward(std::int8_t speed); - This method is called when the current state is FORWARD. It sets the motor's direction to forward and its speed to the given value. If the speed is less than or equal to 155, the motor's state is set to STOPPING and the motor is stopped.
-
-void stateBackward(std::int8_t speed); - This method is called when the current state is BACKWARD. It sets the motor's direction to backward and its speed to the given value. If the speed is greater than or equal to -155, the motor's state is set to STOPPING and the motor is stopped.
-
-void stateStopping(std::int8_t speed); - This method is called when the current state is STOPPING. It stops the motor, and checks if the motor has been stopped for at least 1 second (as determined by the previousTime member variable). If so, the state is set to STOPPED. If the speed is greater than 155 and the previous state was FORWARD, or if the speed is less than -155 and the previous state was BACKWARD, the state is set back to the previous state and the motor's direction and speed are set accordingly.
-
-void stateStopped(std::int8_t speed); - This method is called when the current state is STOPPED. If the speed is greater than 155, the state is set to FORWARD and the motor's direction is set to forward and its speed is set to the given value. If the speed is less than -155, the state is set to BACKWARD and the motor's direction is set to backward and its
