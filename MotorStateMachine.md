@@ -17,9 +17,4 @@ This class is responsible for controlling the state of a motor. It takes a `std:
 - `MotorState previousState`: The previous state of the motor.
 - `std::uint32_t previousTime`: The previous time when the state was changed.
 
-##### Private Methods
-- `void stateForward(std::int8_t speed)`: Method that handles the state when the motor is moving forward.
-- `void stateBackward(std::int8_t speed)`: Method that handles the state when the motor is moving backward.
-- `void stateStopping(std::int8_t speed)`: Method that handles the state when the motor is stopping.
-- `void stateStopped(std::int8_t speed)`: Method that handles the state when the motor is stopped.
 
